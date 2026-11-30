@@ -21,11 +21,11 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>Afficher la caméra et tester le pilotage DockKit de ton Osmo pour PitchLens.</string>
+	<string>Show the camera and control your Osmo through DockKit to film matches.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Enregistrer le son du match avec la vidéo.</string>
+	<string>Record the match sound with the video.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Ajouter les vidéos des matchs à ta photothèque.</string>
+	<string>Save match videos to your photo library.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>InterTight-Light.ttf</string>

@@ -40,11 +40,11 @@ public struct AutoZoomPolicy: Sendable {
             lastBall = timestamp
             let extent = max(2 * abs(ball.x - 0.5), 2 * abs(ball.y - 0.5)) + 0.45
             target = zoom / extent
-            why = "ballon continu : resserrer"
+            why = "ball steady: zoom in"
         } else if timestamp - lastBall <= 0.35 {
-            target = zoom; why = "brève perte : tenir le zoom"
+            target = zoom; why = "brief loss: hold zoom"
         } else if timestamp - lastBall < 1.8 {
-            why = "ballon perdu : élargir"
+            why = "ball lost: zoom out"
         } else if let focus, focus.finite {
             let visible = feet.filter { $0.finite && abs($0.x - 0.5) <= 0.5 + 1e-8 && abs($0.y - 0.5) <= 0.5 + 1e-8 }
             if visible.count >= 3 {
@@ -59,7 +59,7 @@ public struct AutoZoomPolicy: Sendable {
         target = min(maximum, max(1, target))
         if target > zoom * 1.08 {
             if stableSince == nil { stableSince = timestamp }
-            if timestamp - stableSince! < 0.8 { target = zoom; why = "attendre un cadrage stable" }
+            if timestamp - stableSince! < 0.8 { target = zoom; why = "wait for stable framing" }
         } else { stableSince = nil }
         let rate = target > zoom ? 0.12 : 0.4
         let logStep = max(-rate * dt, min(rate * dt, log(target / zoom)))

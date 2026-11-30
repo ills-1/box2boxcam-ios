@@ -208,7 +208,7 @@
 			};
 			buildConfigurationList = F00000000000000000000001 /* Build configuration list for PBXProject "PitchLensDockKit" */;
 			compatibilityVersion = "Xcode 14.0";
-			developmentRegion = fr;
+			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				fr,
